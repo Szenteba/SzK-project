@@ -12,6 +12,6 @@ export const userServices = {
             ar: row.ar,
             lejarat: row.lejarat
         }));
-        return res.json(ticketPerRow);
+        return ticketPerRow;
     }
 }
