@@ -8,15 +8,23 @@ export const db = mysql.createPool({
     database: process.env.DB_NAME
 });
 
-
 export const userRepository = {
-    getTicket: async (res) => {
-        try {
-            const [rows] = await db.query('SELECT * FROM Ticket');
-            return rows;
-        } catch (error) {
-            console.error('Error fetching ticket:', error);
-            res.status(500).json({ error: 'Internal Server Error' });
-        }
+    getTicket: async () => {
+        const [rows] = await db.query(`
+            SELECT 
+                t.id, 
+                t.nev, 
+                t.leiras, 
+                t.ar, 
+                t.lejarat, 
+                t.tag, 
+                t.tid, 
+                h.telepules, 
+                h.cím AS cim,
+                CONCAT(h.telepules, ', ', h.cím) AS helyszin
+            FROM Ticket t 
+            INNER JOIN Helyszín h ON t.helyszin = h.id;
+        `);
+        return rows;
     }
-}
+};
