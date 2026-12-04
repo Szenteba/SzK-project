@@ -1,1 +1,2 @@
 npx http-server -a 0.0.0.0 -p 5173 //Frontend
+timeout 2 bash -c "</dev/tcp/vizsga_mariadb/3306 && echo 'OPEN: 172.28.0.6:3306' || echo 'CLOSED/BLOCKED'"
