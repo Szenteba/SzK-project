@@ -8,7 +8,7 @@ settingsgomb.addEventListener('click', async () => {
     console.log("Get Ticket kérés")
     try {
         console.log("Get Ticket kérése");
-        const response = await fetch('http://100.76.200.72:3000/getTicket', {
+        const response = await fetch('http://195.199.213.243:3022/getTicket', {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json'
@@ -16,7 +16,6 @@ settingsgomb.addEventListener('click', async () => {
         });
         const ticket = await response.json();
         console.log(ticket);
-        console.log(ticket[0].ar);
         const formazottDatum = new Date(ticket[0].lejarat).toLocaleDateString('hu-HU');
         tabla.innerHTML += `<ul>
                     <nev>${ticket[0].nev}</nev>

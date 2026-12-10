@@ -12,7 +12,9 @@ export const db = mysql.createPool({
 export const userRepository = {
     getTicket: async (res) => {
         try {
+            console.log("getTicket repository");
             const [rows] = await db.query('SELECT * FROM Ticket');
+            console.log("repo vissza")
             return rows;
         } catch (error) {
             console.error('Error fetching ticket:', error);

@@ -17,10 +17,7 @@ app.get('/semmi', (req, res) => {
     res.json(mockUser);
 });
 
-app.get('/getTicket', (req, res, next) => {
-    console.log("/getTicket kérése");
-    next();
-}, userController.getTicket) ;
+app.get('/getTicket', userController.getTicket) ;
 
 app.listen(3000, () => {
     console.log('Server is running on port 3000 Forwarded to 3022');
