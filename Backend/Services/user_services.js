@@ -14,8 +14,8 @@ export const userServices = {
         }));
         return ticketPerRow;
     }
-    ,registerUser: async ({ felhasznalonev, email, jelszo }) => {
-        if (!felhasznalonev || !email || !jelszo) {
+    ,registerUser: async ({ felhasznalonev, email, jelszo, rang }) => {
+        if (!felhasznalonev || !email || !jelszo || !rang) {
             const err = new Error('Minden mező kitöltése kötelező!');
             err.status = 400;
             throw err;
@@ -28,7 +28,7 @@ export const userServices = {
             throw err;
         }
 
-        return await userRepository.createUser(felhasznalonev, email, jelszo);
+        return await userRepository.createUser(felhasznalonev, email, jelszo, rang);
     },
 
     loginUser: async ({ email, jelszo }) => {

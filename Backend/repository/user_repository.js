@@ -35,16 +35,16 @@ export const userRepository = {
         return rows[0] ?? null;
     },
 
-    createUser: async (felhasznalonev, email, jelszo) => {
+    createUser: async (felhasznalonev, email, jelszo, rang) => {
         const [result] = await db.query(
-            'INSERT INTO User (felhasznalonev, email, jelszo) VALUES (?, ?, ?)',
-            [felhasznalonev, email, jelszo]
+            'INSERT INTO User (felhasznalonev, email, jelszo, rang) VALUES (?, ?, ?, ?)',
+            [felhasznalonev, email, jelszo, rang]
         );
         return {
             id: result.insertId,
             felhasznalonev,
             email,
-            rang: 0
+            rang
         };
     }
 };

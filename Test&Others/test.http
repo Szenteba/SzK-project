@@ -1,5 +1,5 @@
 ### Alap URL beállítása (ha helyben futtatod, cseréld le: http://localhost:3000)
-@baseUrl = http://100.76.200.72:8443/proxy/3000
+@baseUrl = http://localhost:3000
 
 ### 1. Szerver életjel teszt (/semmi)
 GET {{baseUrl}}/semmi
@@ -18,7 +18,8 @@ Content-Type: application/json
 {
   "felhasznalonev": "tesztElek",
   "email": "teszt@autket.hu",
-  "jelszo": "titok123"
+  "jelszo": "titok123",
+  "rang": 1
 }
 
 ###

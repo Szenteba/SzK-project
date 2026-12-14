@@ -22,6 +22,16 @@ app.get('/getTicket', (req, res, next) => {
     next();
 }, userController.getTicket) ;
 
+app.post('/register', (req, res, next) => {
+    console.log("/register kérése");
+    next();
+}, userController.register);
+
+app.post('/login', (req, res, next) => {
+    console.log("/login kérése");
+    next();
+}, userController.login);
+
 app.listen(3000, () => {
     console.log('Server is running on port 3000 Forwarded to 3022');
 });
