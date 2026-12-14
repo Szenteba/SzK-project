@@ -26,5 +26,25 @@ export const userRepository = {
             INNER JOIN Helyszín h ON t.helyszin = h.id;
         `);
         return rows;
+    },
+    findUserByEmail: async (email) => {
+        const [rows] = await db.query(
+            'SELECT id, felhasznalonev, jelszo, rang, email FROM User WHERE email = ?',
+            [email]
+        );
+        return rows[0] ?? null;
+    },
+
+    createUser: async (felhasznalonev, email, jelszo) => {
+        const [result] = await db.query(
+            'INSERT INTO User (felhasznalonev, email, jelszo) VALUES (?, ?, ?)',
+            [felhasznalonev, email, jelszo]
+        );
+        return {
+            id: result.insertId,
+            felhasznalonev,
+            email,
+            rang: 0
+        };
     }
 };

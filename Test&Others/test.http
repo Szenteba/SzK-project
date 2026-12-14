@@ -1,0 +1,67 @@
+### Alap URL beállítása (ha helyben futtatod, cseréld le: http://localhost:3000)
+@baseUrl = http://100.76.200.72:8443/proxy/3000
+
+### 1. Szerver életjel teszt (/semmi)
+GET {{baseUrl}}/semmi
+
+###
+
+### 2. Összes jegy lekérése helyszínnel (/getTicket)
+GET {{baseUrl}}/getTicket
+
+###
+
+### 3. Regisztráció - sikeres eset (/register)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "felhasznalonev": "tesztElek",
+  "email": "teszt@autket.hu",
+  "jelszo": "titok123"
+}
+
+###
+
+### 4. Regisztráció - duplikált email teszt (409-es hibát kell adjon)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "felhasznalonev": "tesztElek2",
+  "email": "teszt@autket.hu",
+  "jelszo": "titok123"
+}
+
+###
+
+### 5. Regisztráció - hiányzó adat teszt (400-as hibát kell adjon)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "felhasznalonev": "",
+  "email": "hianyos@autket.hu"
+}
+
+###
+
+### 6. Bejelentkezés - sikeres eset (/login)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "teszt@autket.hu",
+  "jelszo": "titok123"
+}
+
+###
+
+### 7. Bejelentkezés - hibás jelszó teszt (401-es hibát kell adjon)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "teszt@autket.hu",
+  "jelszo": "rosszjelszo"
+}
