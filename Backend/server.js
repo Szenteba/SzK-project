@@ -17,10 +17,7 @@ app.get('/semmi', (req, res) => {
     res.json(mockUser);
 });
 
-app.get('/getTicket', (req, res, next) => {
-    console.log("/getTicket kérése");
-    next();
-}, userController.getTicket) ;
+app.get('/getTicket', userController.getTicket) ;
 
 app.post('/register', (req, res, next) => {
     console.log("/register kérése");
